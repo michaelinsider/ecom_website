@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <a href="/">Home</a> /
+    <a href="/category/<%= product.category %>"><%= product.category %></a> /
+    <span><%= product.name %></span>
+  </nav>
+
+  <div class="product-detail">
+    <div class="product-detail-img" style="background: <%= product.imageGradient %>">
+      <span class="product-badge">New Arrival</span>
+    </div>
+
+    <div class="product-detail-info">
+      <p class="product-detail-category"><%= product.category.toUpperCase() %></p>
+      <h1 class="product-detail-name"><%= product.name %></h1>
+      <p class="product-detail-price">$<%= product.price.toFixed(2) %> <span class="currency">USD</span></p>
+      <p class="product-detail-desc"><%= product.description %></p>
+
+      <div class="option-group">
+        <label class="option-label">Size <span id="selected-size-label"></span></label>
+        <div class="size-options" id="size-options">
+          <% product.sizes.forEach((size, i) => { %>
+            <button class="size-btn <%= i === 0 ? 'active' : '' %>" data-size="<%= size %>"><%= size %></button>
+          <% }) %>
+        </div>
+        <p class="size-guide-link"><a href="#">Size Guide</a></p>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label">Color: <span id="selected-color-label"><%= product.colors[0] %></span></label>
+        <div class="color-options" id="color-options">
+          <% product.colors.forEach((color, i) => { %>
+            <button class="color-btn-large color-<%= color.toLowerCase().replace(' ', '-') %> <%= i === 0 ? 'active' : '' %>"
+                    data-color="<%= color %>" title="<%= color %>"></button>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="quantity-group">
+        <label class="option-label">Quantity</label>
+        <div class="quantity-control">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <input type="number" id="quantity" value="1" min="1" max="10" readonly />
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="add-to-cart-btn"
+        data-product-id="<%= product._id %>"
+        data-product-name="<%= product.name %>"
+        data-product-price="<%= product.price %>">
+        Add to Cart
+      </button>
+
+      <div class="product-meta">
+        <p>✓ In stock — <%= product.stock %> available</p>
+        <p>✓ Free shipping on orders over $50</p>
+        <p>✓ Free returns within 30 days</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

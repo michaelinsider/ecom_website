@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <span>Free shipping on orders over $50</span>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">ThreadCo</a>
+
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <% categories.forEach(cat => { %>
+          <li><a href="/category/<%= cat.slug %>"><%= cat.name %></a></li>
+        <% }) %>
+      </ul>
+
+      <div class="nav-icons">
+        <a href="/cart" class="icon-btn cart-icon" title="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <% if (cartCount > 0) { %>
+            <span class="cart-badge"><%= cartCount %></span>
+          <% } %>
+        </a>
+
+        <% if (user) { %>
+          <a href="/user" class="icon-btn user-icon" title="My Account">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+        <% } else { %>
+          <a href="/auth" class="icon-btn user-icon" title="Sign In / Sign Up">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="main-content">

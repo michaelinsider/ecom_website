@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="page-banner" style="background: <%= category.gradient %>">
+  <div class="container">
+    <h1><%= category.name %></h1>
+    <p><%= category.description %></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="category-nav">
+      <% categories.forEach(cat => { %>
+        <a href="/category/<%= cat.slug %>" class="cat-pill <%= cat.slug === category.slug ? 'active' : '' %>">
+          <%= cat.name %>
+        </a>
+      <% }) %>
+    </div>
+
+    <% if (products.length === 0) { %>
+      <div class="empty-state-box">
+        <p>No products in this category yet.</p>
+        <a href="/" class="btn btn-outline">Back to Home</a>
+      </div>
+    <% } else { %>
+      <p class="results-count"><%= products.length %> product<%= products.length !== 1 ? 's' : '' %> found</p>
+      <div class="product-grid">
+        <% products.forEach(product => { %>
+          <a href="/product/<%= product._id %>" class="product-card">
+            <div class="product-img" style="background: <%= product.imageGradient %>">
+              <span class="product-category-tag"><%= product.category %></span>
+            </div>
+            <div class="product-info">
+              <h3><%= product.name %></h3>
+              <p class="product-price">$<%= product.price.toFixed(2) %></p>
+              <div class="product-colors">
+                <% product.colors.forEach(color => { %>
+                  <span class="color-dot color-<%= color.toLowerCase().replace(' ', '-') %>" title="<%= color %>"></span>
+                <% }) %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

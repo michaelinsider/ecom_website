@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <h1 class="page-title">Shopping Cart</h1>
+
+  <% if (cart.length === 0) { %>
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="/" class="btn btn-primary">Start Shopping</a>
+    </div>
+  <% } else { %>
+    <div class="cart-layout">
+      <div class="cart-items">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Size</th>
+              <th>Color</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body">
+            <% cart.forEach(item => { %>
+              <tr class="cart-row" data-product-id="<%= item.productId %>" data-size="<%= item.size %>" data-color="<%= item.color %>">
+                <td class="cart-product-name"><%= item.name %></td>
+                <td><span class="tag"><%= item.size %></span></td>
+                <td><span class="tag"><%= item.color %></span></td>
+                <td>$<%= item.price.toFixed(2) %></td>
+                <td>
+                  <div class="cart-qty">
+                    <button class="qty-btn-sm cart-qty-minus">−</button>
+                    <span class="cart-qty-val"><%= item.quantity %></span>
+                    <button class="qty-btn-sm cart-qty-plus">+</button>
+                  </div>
+                </td>
+                <td class="cart-item-total">$<%= (item.price * item.quantity).toFixed(2) %></td>
+                <td>
+                  <button class="remove-btn cart-remove" title="Remove">✕</button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$<%= subtotal %></span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="summary-shipping"><%= parseFloat(shipping) === 0 ? 'Free' : '$' + shipping %></span>
+        </div>
+        <% if (parseFloat(shipping) > 0) { %>
+          <p class="shipping-note">Add $<%= (50 - parseFloat(subtotal)).toFixed(2) %> more for free shipping</p>
+        <% } %>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="summary-total">$<%= total %></span>
+        </div>
+        <a href="/checkout" class="btn btn-primary btn-full">Proceed to Checkout</a>
+        <a href="/" class="btn btn-outline btn-full" style="margin-top: 8px;">Continue Shopping</a>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

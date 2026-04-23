@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-label">New Collection 2024</p>
+    <h1>Dress for the<br>life you want</h1>
+    <p class="hero-subtitle">Premium clothing crafted for comfort, style, and every occasion.</p>
+    <a href="/category/t-shirts" class="btn btn-primary btn-lg">Shop Now</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <% categories.forEach(cat => { %>
+        <a href="/category/<%= cat.slug %>" class="category-card">
+          <div class="category-img" style="background: <%= cat.gradient %>"></div>
+          <div class="category-info">
+            <h3><%= cat.name %></h3>
+            <p><%= cat.description %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <% if (products.length === 0) { %>
+      <p class="empty-state">No products yet. Run <code>npm run seed</code> to add products.</p>
+    <% } else { %>
+      <div class="product-grid">
+        <% products.forEach(product => { %>
+          <a href="/product/<%= product._id %>" class="product-card">
+            <div class="product-img" style="background: <%= product.imageGradient %>">
+              <span class="product-category-tag"><%= product.category %></span>
+            </div>
+            <div class="product-info">
+              <h3><%= product.name %></h3>
+              <p class="product-price">$<%= product.price.toFixed(2) %></p>
+              <div class="product-colors">
+                <% product.colors.forEach(color => { %>
+                  <span class="color-dot color-<%= color.toLowerCase().replace(' ', '-') %>" title="<%= color %>"></span>
+                <% }) %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h4>Free Shipping</h4>
+        <p>On orders over $50</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">↩️</div>
+        <h4>Easy Returns</h4>
+        <p>30-day return policy</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure Payment</h4>
+        <p>100% secure checkout</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <h4>24/7 Support</h4>
+        <p>Here when you need us</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,49 @@
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3 class="logo">ThreadCo</h3>
+      <p>Modern clothing for everyday life.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Shop</h4>
+      <ul>
+        <% categories.forEach(cat => { %>
+          <li><a href="/category/<%= cat.slug %>"><%= cat.name %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Account</h4>
+      <ul>
+        <% if (user) { %>
+          <li><a href="/user">My Account</a></li>
+          <li><a href="#" id="footer-logout">Logout</a></li>
+        <% } else { %>
+          <li><a href="/auth">Sign In</a></li>
+          <li><a href="/auth">Create Account</a></li>
+        <% } %>
+        <li><a href="/cart">Shopping Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 ThreadCo. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
